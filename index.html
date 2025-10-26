@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>jQuery Tasks</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: #e0e5ed;
+      color: #333;
+      padding: 40px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      color: #234b76;
+      margin-bottom: 10px;
+    }
+    .content-box {
+      background: #fff7d1;
+      border: 2px solid #b5e5dd;
+      border-radius: 8px;
+      padding: 15px;
+      width: fit-content;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    button {
+      background: #234b76;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      margin: 4px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1a3659;
+    }
+    img {
+      width: 200px;
+      border-radius: 10px;
+    }
+    .panel {
+      background: #d9f0ff;
+      border: 1px solid #8ac0e2;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+    }
+    ul {
+      list-style: circle;
+      padding-left: 25px;
+    }
+    input {
+      margin: 5px 0;
+      padding: 6px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      width: 220px;
+    }
+    .output {
+      margin-top: 10px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    }
+ 
+    .box {
+      width: 100px;
+      height: 100px;
+      background-color: #4caf50;
+      position: relative;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="title">Original Title</h1>
+  <p class="description">This is a paragraph with some text.</p>
+
+  <div class="content-box">
+    Some <strong>HTML content</strong> inside a div.
+  </div>
+
+  <h2>Visibility Methods</h2>
+  <p id="visibility-text">This text can be hidden or shown using buttons below.</p>
+  <button id="hide-btn">Hide</button>
+  <button id="show-btn">Show</button>
+  <button id="toggle-btn">Toggle</button>
+
+  <h2> Fade Methods</h2>
+  <button id="fade-in">Fade In</button>
+  <button id="fade-out">Fade Out</button>
+  <button id="fade-toggle">Fade Toggle</button>
+  <br><br>
+  <img id="fade-image" src="https://i.pinimg.com/originals/e6/f2/b1/e6f2b1c2340383147624747dbb434dd0.jpg" alt="Sample Image" style="display:none;">
+
+  <h2> Slide Methods</h2>
+  <button id="slide-down">Slide Down</button>
+  <button id="slide-up">Slide Up</button>
+  <button id="slide-toggle">Slide Toggle</button>
+  <div class="panel">
+    <p>This is a collapsible panel controlled by slide methods.</p>
+  </div>
+
+  <h2> Add & Remove Elements</h2>
+  <ul id="item-list">
+    <li>First item</li>
+    <li>Second item</li>
+  </ul>
+  <button id="add-item">Add Item</button>
+  <button id="prepend-item">Prepend Item</button>
+  <button id="remove-item">Remove Last Item</button>
+
+
+  <h2> Modifying Attributes</h2>
+  <img id="changeable-image"
+       src="https://i.pinimg.com/originals/12/af/08/12af0815b503982f4a02a395d70522e2.jpg"
+       alt="Changeable Image"
+       style="display:block; margin-bottom:10px;">
+  <button id="change-img">Change Image</button>
+
+  <br><br>
+
+  <a id="dynamic-link" href="https://www.google.com" target="_blank">Visit Google</a>
+  <br>
+  <button id="change-link">Change Link to OpenAI</button>
+
+  <h2>Form Interaction</h2>
+  <form id="user-form">
+    <label>Name: </label><br>
+    <input type="text" id="name-input" placeholder="Enter your name"><br>
+    <label>Email: </label><br>
+    <input type="email" id="email-input" placeholder="Enter your email">
+  </form>
+  <div class="output">
+    <p><strong>Live Output:</strong></p>
+    <p>Name: <span id="live-name"></span></p>
+    <p>Email: <span id="live-email"></span></p>
+  </div>
+
+  <h2> Basic Animation</h2>
+  <button id="animate-basic">Animate Box</button>
+  <div class="box" id="basic-box"></div>
+
+  <h2> Sequential Animations</h2>
+  <button id="animate-sequence">Start Sequential Animation</button>
+  <div class="box" id="sequence-box"></div>
+
+  <h2>Combined Animation</h2>
+  <button id="animate-combined">Start Combined Animation</button>
+  <div class="box" id="combined-box"></div>
+
+  <h2>Interactive jQuery Project — Image Gallery</h2>
+  <div id="gallery">
+    <img id="main-image" src="https://i.ytimg.com/vi/_wqhwN0KHnw/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGCEgZShDMA8=&rs=AOn4CLCwio07UgixZ2GAIcBtRPNJRrTvEw" alt="Main Image" style="display:block; margin-bottom:10px; border-radius:10px; width:400px;">
+    <div id="thumbnails">
+      <img class="thumb" src="https://i.pinimg.com/originals/c5/a0/5c/c5a05c5648c391d4a7e227b54d1e9ba3.jpg" alt="Thumbnail 1" style="display:none;">
+      <img class="thumb" src="https://i.natgeofe.com/n/c8b67c25-b3e2-4b48-aa4e-41e44b245bdc/shutterstock_528933889.jpg" alt="Thumbnail 2" style="display:none;">
+      <img class="thumb" src="https://avatars.mds.yandex.net/i?id=2b07e693fddb61fe3b2f8e6128bf7533_l-10915107-images-thumbs&n=13" alt="Thumbnail 3" style="display:none;">
+      <img class="thumb" src="https://i.pinimg.com/originals/e6/f2/b1/e6f2b1c2340383147624747dbb434dd0.jpg" alt="Thumbnail 4" style="display:none;">
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      console.log("jQuery is ready!");
+
+   
+      $("#title").text("Title updated with jQuery!");
+      $(".description").html("<em>This text is now italic and updated via .html()</em>");
+      $("div").css({
+        "background-color": "#d4f4dd",
+        "border": "2px solid #4caf50",
+        "border-radius": "10px",
+        "box-shadow": "3px 3px 10px rgba(0,0,0,0.1)"
+      });
+
+      $("#hide-btn").click(() => $("#visibility-text").hide());
+      $("#show-btn").click(() => $("#visibility-text").show());
+      $("#toggle-btn").click(() => $("#visibility-text").toggle());
+
+
+      $("#fade-in").click(() => $("#fade-image").fadeIn(800));
+      $("#fade-out").click(() => $("#fade-image").fadeOut(800));
+      $("#fade-toggle").click(() => $("#fade-image").fadeToggle(800));
+
+      $("#slide-down").click(() => $(".panel").slideDown(600));
+      $("#slide-up").click(() => $(".panel").slideUp(600));
+      $("#slide-toggle").click(() => $(".panel").slideToggle(600));
+
+      let itemCount = 2;
+      $("#add-item").click(function() {
+        itemCount++;
+        $("#item-list").append("<li>New item " + itemCount + "</li>");
+      });
+      $("#prepend-item").click(function() {
+        itemCount++;
+        $("#item-list").prepend("<li>Prepended item " + itemCount + "</li>");
+      });
+      $("#remove-item").click(function() {
+        $("#item-list li:last").remove();
+      });
+
+      $("#change-img").click(function() {
+        $("#changeable-image").attr(
+          "src",
+          "https://i.pinimg.com/originals/a1/85/8e/a1858e45f06d39c6e73b288d29059366.jpg"
+        );
+      });
+      $("#change-link").click(function() {
+        $("#dynamic-link")
+          .attr("href", "https://www.openai.com")
+          .text("Visit OpenAI");
+      });
+
+
+      $("#name-input").on("input", function() {
+        $("#live-name").text($(this).val());
+      });
+      $("#email-input").on("input", function() {
+        $("#live-email").text($(this).val());
+      });
+
+      $("#animate-basic").click(function() {
+        $("#basic-box").animate({
+          left: "200px",
+          width: "150px",
+          height: "150px"
+        }, 1000);
+      });
+
+      $("#animate-sequence").click(function() {
+        $("#sequence-box")
+          .animate({ left: "200px" }, 800)
+          .animate({ top: "150px" }, 800)
+          .animate({ width: "50px", height: "50px" }, 800)
+          .animate({ left: "0px", top: "0px", width: "100px", height: "100px" }, 800);
+      });
+
+      $("#animate-combined").click(function() {
+        $("#combined-box").animate({
+          left: "150px",
+          opacity: 0.5,
+          width: "150px",
+          height: "150px"
+        }, 1000).animate({
+          left: "0px",
+          opacity: 1,
+          width: "100px",
+          height: "100px"
+        }, 1000);
+      });
+        $("#thumbnails .thumb").each(function(index) {
+        $(this).delay(300 * index).fadeIn(600);
+      });
+
+      $("#thumbnails .thumb").click(function() {
+        const newSrc = $(this).attr("src");
+        $("#main-image").fadeOut(400, function() {
+          $(this).attr("src", newSrc).fadeIn(400);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
